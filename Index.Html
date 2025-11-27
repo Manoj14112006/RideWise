@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RideWise — Bike Demand Predictor</title>
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">🚴‍♂️</div>
+        <div class="brand-text">
+          <h1>RideWise</h1>
+          <p class="tag">Predicting Bike Demand from Weather & Events</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#demo">Demo</a>
+        <a href="#team">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h2>Smarter bike allocation for cities</h2>
+          <p>RideWise helps bike operators plan supply by estimating demand based on weather and urban events. Clean UI, easy workflow.</p>
+        </div>
+        <div class="hero-card">
+          <div class="card-title">Quick Demo</div>
+          <form class="predict-form" onsubmit="return false;">
+            <label>Temperature (°C)</label>
+            <input id="temp" type="number" placeholder="e.g. 28">
+
+            <label>Humidity (%)</label>
+            <input id="humidity" type="number" placeholder="e.g. 60">
+
+            <label>Weather</label>
+            <select id="weather">
+              <option>Sunny</option>
+              <option>Cloudy</option>
+              <option>Rainy</option>
+              <option>Storm</option>
+            </select>
+
+            <label>Day Type</label>
+            <select id="day">
+              <option value="weekday">Weekday</option>
+              <option value="weekend">Weekend</option>
+              <option value="event">Event Day</option>
+            </select>
+
+            <button id="predictBtn" class="btn">Predict Demand</button>
+            <div id="result" class="result-text">Predicted demand will appear here</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <h3>About RideWise</h3>
+        <p>RideWise is a front-end demonstration of a bike-demand tool. For a real product you would connect this UI to a model backend and live weather/event feeds.</p>
+      </div>
+    </section>
+
+    <!-- How it works / Features -->
+    <section class="section features">
+      <div class="container grid">
+        <div class="feature">
+          <h4>Data Driven</h4>
+          <p>Uses weather, time, and events to estimate demand patterns.</p>
+        </div>
+        <div class="feature">
+          <h4>Practical</h4>
+          <p>Helps operators pre-position bikes to reduce shortages.</p>
+        </div>
+        <div class="feature">
+          <h4>Extensible</h4>
+          <p>UI ready to integrate with APIs and ML backends.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section">
+      <div class="container">
+        <h3>Team & Credits</h3>
+        <p>Developed by Team RideWise — Infosys Springboard 6.0</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© RideWise • Demo UI • Not connected to live model</small>
+    </div>
+  </footer>
+
+  <!-- Minimal JS for demo behavior (optional) -->
+  <script>
+    // Optional: simple demo behavior (no real ML)
+    document.getElementById('predictBtn').addEventListener('click', () => {
+      const t = parseFloat(document.getElementById('temp').value) || 0;
+      const h = parseFloat(document.getElementById('humidity').value) || 0;
+      const day = document.getElementById('day').value;
+      let score = Math.round((t * 2) - (h * 0.5));
+      if (day === 'weekend') score += 40;
+      if (day === 'event') score += 120;
+      if (score < 10) score = 10;
+      document.getElementById('result').textContent = `Predicted Rentals ≈ ${score}`;
+    });
+  </script>
+</body>
+</html>
